@@ -2,7 +2,6 @@ import type { OpenClawConfig } from "../../config/config.js";
 import type { CommandHandler } from "./commands-types.js";
 import {
   abortEmbeddedPiRun,
-  compactEmbeddedPiSession,
   isEmbeddedPiRunActive,
   waitForEmbeddedPiRunEnd,
 } from "../../agents/pi-embedded.js";
@@ -71,7 +70,8 @@ export const handleCompactCommand: CommandHandler = async (params) => {
     agentId: params.agentId,
     isGroup: params.isGroup,
   });
-  const result = await compactEmbeddedPiSession({
+  const { compactEmbeddedPiSessionDirect } = await import("../../agents/pi-embedded-runner/compact.js");
+  const result = await compactEmbeddedPiSessionDirect({
     sessionId,
     sessionKey: params.sessionKey,
     messageChannel: params.command.channel,
